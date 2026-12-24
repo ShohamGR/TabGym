@@ -1,66 +1,48 @@
 # TabGym
 
-[![GitHub stars](https://img.shields.io/github/stars/ShohamGR/tabgym?style=social)](https://github.com/ShohamGR/tabgym/stargazers)
-[![Project page](https://img.shields.io/badge/project-page-1f77b4)](https://shohamgr.github.io/TabGym/)
-[![PyPI](https://img.shields.io/pypi/v/tabgym)](https://pypi.org/project/tabgym/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+Tabular foundation models (TFMs) are pretrained and evaluated on tasks with thousands of labeled rows (shots) or more.
+In few-shot settings where statistical evidence is scarce, a crucial complementary signal lies in column names and table semantics, which leading TFMs do not natively leverage.
 
-Code for the paper **TabGym: Advancing Few-Shot Tabular Learning with Tabular Language Models**.
+Tabular language models (TLMs), LLMs post-trained on tabular data, can exploit these priors.
+Yet existing approaches remain largely limited to classification up to 32-shot, while struggling to scale and underperforming on regression.
+We introduce **TabGym**, a unified framework for post-training and evaluating TLMs on few-shot tabular learning.
+Across over 200 training runs, we vary 13 different design axes to study scaling laws, analyze the use of semantic priors, and establish best practices for TLM training.
 
-![A table, its prompt and the class probabilities that the LLM gives in one forward pass](https://shohamgr.github.io/TabGym/static/images/method.png?v=e3926735)
+![A table, its prompt and the class probabilities that the LLM gives in one forward pass](docs/static/images/method.png)
 
-TabGym is a framework for post-training and evaluation of open-weight LLMs on few-shot tabular
-prediction. A table becomes a text prompt that holds the labeled rows and one query row. The model
-gives the answer of the query row in one forward pass: class probabilities for classification, and
-a distribution over 100 bins for regression.
+![Regression with 100 bins of the standardized target](docs/static/images/regression.png)
 
-Project page: https://shohamgr.github.io/TabGym/.
+We scale up to double the size of the largest existing TLM, and introduce a distributional regression approach along with generated high-level table descriptions.
 
-## Results
+![Elo against training tables and model size](docs/static/images/scaling.png)
 
-![Elo by number of shots for classification and regression on semantic and numeric tables](https://shohamgr.github.io/TabGym/static/images/results.png?v=ce3f54fa)
+Combining these, our best model, TabGym-27B, outperforms state-of-the-art TFMs in both classification and regression: up to 256-shot on semantic tables (tables with text features), and up to 64-shot on purely numeric tables.
 
-Classification Elo against the number of training tables (Qwen3.5-2B) and against model size
-(Qwen3.5 models).
-
-![Classification Elo against training tables and model size](https://shohamgr.github.io/TabGym/static/images/scaling.png?v=2e7d7326)
-
-For regression, the model predicts one of 100 bins of the standardized target, and the prediction
-is the expected value of its distribution over the bins.
-
-![Regression with 100 bins of the standardized target](https://shohamgr.github.io/TabGym/static/images/regression.png?v=5a89af2d)
-
-`results/elo.csv` holds the ratings of each model.
+![Elo by number of shots for classification and regression on semantic and numeric tables](docs/static/images/results.png)
 
 ## Layout
 
 ```
 tabgym/                 the Python package
     post_training/      LoRA post-training: trainer, schedule, the `tabgym` command
-    benchmark/          scorers for LLMs and tabular baselines, metrics, Elo fit
+    benchmark/          scorers, metrics, Elo fit
     leaderboard/        rating tables and reports
     data/               corpora, few-shot sampling, table descriptions
     prompting/          prompt templates and tokenization
     core/               configs, paths, ids, artifacts, answer targets
 configs/
-    post_training/      training recipes of the paper, renders of the validation set
+    post_training/      training recipes
     benchmark/          evaluation renders of the paper
 figures/                figure scripts
-tools/                  writers of configs and corpora, analysis scripts
+tools/                  config and corpus writers, analysis scripts
 results/elo.csv         Elo ratings of the paper
-docs/                   the project page
+docs/static/images/     images of this file
 test/                   tests
 ```
 
 ## Install
 
 The project needs Python 3.11 to 3.13. The core install has 14 direct dependencies.
-
-```bash
-pip install tabgym
-```
-
-For work on the code, clone the repository and install it in editable mode:
 
 ```bash
 pip install -e .
@@ -78,7 +60,7 @@ Each optional group adds the packages of one task. Install only the groups that 
 | `dev` | Tests | `pytest` and the packages that the tests import |
 
 ```bash
-pip install "tabgym[train,score]"
+pip install -e ".[train,score]"
 pip install -e ".[dev]" && pytest
 ```
 
@@ -141,25 +123,6 @@ Each task has one metric: ROC AUC for binary classification, log loss for multic
 classification, and normalized RMSE for regression (`tabgym/benchmark/protocols.py`). The Elo
 ratings come from one Bradley-Terry fit over all pairs of models, with one game for each table
 (`tabgym/leaderboard/rating_table.py`).
-
-## Leaderboard
-
-`results/elo.csv` holds the Elo of each model for each table type, task and number of
-labeled rows. To add a model to the page, add its rows to this file and run:
-
-```bash
-python docs/build_leaderboard.py
-```
-
-## Citation
-
-```bibtex
-@article{grunblat2026tabgym,
-  title   = {TabGym: Advancing Few-Shot Tabular Learning with Tabular Language Models},
-  author  = {Grunblat, Shoham and Arazi, Alan and Shapira, Eilam and Lindenbaum, Ofir and Reichart, Roi},
-  year    = {2026}
-}
-```
 
 ## License
 
