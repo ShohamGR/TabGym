@@ -1,41 +1,34 @@
 # TabGym
 
 [![GitHub stars](https://img.shields.io/github/stars/ShohamGR/tabgym?style=social)](https://github.com/ShohamGR/tabgym/stargazers)
-[![Project page](https://img.shields.io/badge/project-page-1f77b4)](https://shohamgr.github.io/tabgym/)
+[![Project page](https://img.shields.io/badge/project-page-1f77b4)](https://shohamgr.github.io/TabGym/)
 [![PyPI](https://img.shields.io/pypi/v/tabgym)](https://pypi.org/project/tabgym/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Code for the paper **TabGym: Advancing Few-Shot Tabular Learning with Tabular Language Models**.
 
-![A table, its prompt and the class probabilities that the LLM gives in one forward pass](https://shohamgr.github.io/tabgym/static/images/method.png)
+![A table, its prompt and the class probabilities that the LLM gives in one forward pass](https://shohamgr.github.io/TabGym/static/images/method.png?v=e3926735)
 
 TabGym is a framework for post-training and evaluation of open-weight LLMs on few-shot tabular
 prediction. A table becomes a text prompt that holds the labeled rows and one query row. The model
 gives the answer of the query row in one forward pass: class probabilities for classification, and
 a distribution over 100 bins for regression.
 
-Project page: https://ShohamGR.github.io/tabgym/.
+Project page: https://shohamgr.github.io/TabGym/.
 
 ## Results
 
-Elo over all tasks: classification and regression, tables with and without text columns. The
-numbers at the right are the 95% interval. The first board rates each model over 4 to 256 labeled
-rows. The second board covers only 4 to 32 labeled rows, the range of the earlier tabular LLMs, so
-it can include them.
-
-<p align="center"><img src="https://shohamgr.github.io/tabgym/static/images/leaderboard.png" alt="Elo leaderboard over all tasks, up to 256 labeled rows" width="620"></p>
-
-<p align="center"><img src="https://shohamgr.github.io/tabgym/static/images/leaderboard-k32.png" alt="Elo leaderboard over all tasks, up to 32 labeled rows" width="620"></p>
+![Elo by number of shots for classification and regression on semantic and numeric tables](https://shohamgr.github.io/TabGym/static/images/results.png?v=ce3f54fa)
 
 Classification Elo against the number of training tables (Qwen3.5-2B) and against model size
 (Qwen3.5 models).
 
-![Classification Elo against training tables and model size](https://shohamgr.github.io/tabgym/static/images/scaling.png)
+![Classification Elo against training tables and model size](https://shohamgr.github.io/TabGym/static/images/scaling.png?v=2e7d7326)
 
 For regression, the model predicts one of 100 bins of the standardized target, and the prediction
 is the expected value of its distribution over the bins.
 
-![Regression with 100 bins of the standardized target](https://shohamgr.github.io/tabgym/static/images/regression.png)
+![Regression with 100 bins of the standardized target](https://shohamgr.github.io/TabGym/static/images/regression.png?v=5a89af2d)
 
 `results/elo.csv` holds the ratings of each model.
 

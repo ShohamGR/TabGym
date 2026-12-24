@@ -64,7 +64,7 @@ dev = ["matplotlib", "nltk>=3.10.3", "pillow", "pytest", "tabicl>=2.1.1"]
 tabgym = "tabgym.post_training.cli:main"
 
 [project.urls]
-Homepage = "https://shohamgr.github.io/tabgym/"
+Homepage = "https://shohamgr.github.io/TabGym/"
 Repository = "https://github.com/ShohamGR/tabgym"
 Leaderboard = "https://huggingface.co/spaces/TabGym/leaderboard"
 
