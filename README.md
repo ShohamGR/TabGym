@@ -132,10 +132,6 @@ classification, and normalized RMSE for regression (`tabgym/benchmark/protocols.
 ratings come from one Bradley-Terry fit over all pairs of models, with one game for each table
 (`tabgym/leaderboard/rating_table.py`).
 
-## License
-
-MIT. See `LICENSE`.
-
 ## Citation
 
 ```bibtex
