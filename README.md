@@ -1,5 +1,7 @@
 # TabGym
 
+Project page: https://shohamgr.github.io/TabGym/.
+
 Tabular foundation models (TFMs) are pretrained and evaluated on tasks with thousands of labeled rows (shots) or more.
 In few-shot settings where statistical evidence is scarce, a crucial complementary signal lies in column names and table semantics, which leading TFMs do not natively leverage.
 
@@ -45,6 +47,12 @@ test/                   tests
 The project needs Python 3.11 to 3.13. The core install has 14 direct dependencies.
 
 ```bash
+pip install tabgym
+```
+
+For work on the code, clone the repository and install it in editable mode:
+
+```bash
 pip install -e .
 ```
 
@@ -60,7 +68,7 @@ Each optional group adds the packages of one task. Install only the groups that 
 | `dev` | Tests | `pytest` and the packages that the tests import |
 
 ```bash
-pip install -e ".[train,score]"
+pip install "tabgym[train,score]"
 pip install -e ".[dev]" && pytest
 ```
 
@@ -123,6 +131,20 @@ Each task has one metric: ROC AUC for binary classification, log loss for multic
 classification, and normalized RMSE for regression (`tabgym/benchmark/protocols.py`). The Elo
 ratings come from one Bradley-Terry fit over all pairs of models, with one game for each table
 (`tabgym/leaderboard/rating_table.py`).
+
+## License
+
+MIT. See `LICENSE`.
+
+## Citation
+
+```bibtex
+@article{grunblat2026tabgym,
+  title   = {TabGym: Advancing Few-Shot Tabular Learning with Tabular Language Models},
+  author  = {Grunblat, Shoham and Arazi, Alan and Shapira, Eilam and Lindenbaum, Ofir and Reichart, Roi},
+  year    = {2026}
+}
+```
 
 ## License
 
