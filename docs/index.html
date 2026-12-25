@@ -7,7 +7,7 @@
 <meta name="description" content="TabGym is a unified framework for post-training and evaluation of open-weight LLMs for few-shot tabular learning.">
 <meta property="og:title" content="TabGym: Advancing Few-Shot Tabular Learning with Tabular Language Models">
 <meta property="og:description" content="A unified framework for post-training and evaluation of open-weight LLMs for few-shot tabular learning.">
-<meta property="og:image" content="https://shohamgr.github.io/TabGym/static/images/method.png?v=e3926735">
+<meta property="og:image" content="https://shohamgr.github.io/TabGym/static/images/method.png?v=71b68e11">
 <link rel="stylesheet" href="static/css/style.css">
 </head>
 <body>
@@ -37,8 +37,8 @@
 <main>
 <section class="container wide">
   <figure>
-    <a href="static/images/method.png?v=e3926735"><img src="static/images/method.png?v=e3926735" alt="A table, its prompt with a generated description and labeled rows, and the class probabilities that the LLM gives in one forward pass."></a>
-    <figcaption><strong>Classification from tabular prompts.</strong> The table becomes a prompt: a description written from the header alone, the task, the labeled rows and the query row. The model reads the probabilities of the answer symbols in one forward pass, without generating text.</figcaption>
+    <a href="static/images/method.png?v=71b68e11"><img src="static/images/method.png?v=71b68e11" alt="A table, its prompt with a generated description and labeled rows, and the class probabilities that the LLM gives in one forward pass."></a>
+    <figcaption><strong>Classification from tabular prompts.</strong> Gemini describes the table from column names and types, the target name and the class names, without seeing any rows. The prompt includes this description, the class-to-letter mapping, labeled rows and the query row. The model reads the probabilities of the answer symbols in one forward pass, without generating text.</figcaption>
   </figure>
 </section>
 
