@@ -65,7 +65,7 @@ tabgym = "tabgym.post_training.cli:main"
 
 [project.urls]
 Homepage = "https://shohamgr.github.io/TabGym/"
-Repository = "https://github.com/ShohamGR/tabgym"
+Repository = "https://github.com/ShohamGR/TabGym"
 Leaderboard = "https://huggingface.co/spaces/TabGym/leaderboard"
 
 [build-system]

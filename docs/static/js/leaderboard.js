@@ -66,7 +66,7 @@
   });
   // The star count of the repository, next to the Code button. It stays hidden
   // when GitHub gives no count (a private repository, or the rate limit).
-  fetch("https://api.github.com/repos/ShohamGR/tabgym")
+  fetch("https://api.github.com/repos/ShohamGR/TabGym")
     .then((response) => (response.ok ? response.json() : null))
     .then((repo) => {
       if (!repo || typeof repo.stargazers_count !== "number") return;
